@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: 'Nunito', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #f4f7f2;
+    background-image:
+      radial-gradient(at 10% 10%, rgba(140, 198, 63, 0.08) 0px, transparent 50%),
+      radial-gradient(at 90% 15%, rgba(73, 166, 232, 0.08) 0px, transparent 50%),
+      radial-gradient(at 50% 95%, rgba(245, 174, 61, 0.08) 0px, transparent 50%);
+    color: #1e293b;
+    overflow-x: hidden;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tactile card shadow mimicking physical laminated flash card */
+.flashcard-shell-shadow {
+  box-shadow:
+    0 20px 45px -16px rgba(15, 23, 42, 0.16),
+    0 6px 16px -6px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+/* Subtle celebration pop animation */
+@keyframes popIn {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes floatSparkle {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-42px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-sparkle {
+  animation: floatSparkle 0.75s ease-out forwards;
+}
+
+/* Landscape phone optimization: look just like the full-bleed phone flashcard in the video! */
+@media (max-height: 520px) and (orientation: landscape) {
+  .landscape-compact-hide {
+    display: none !important;
+  }
+  .landscape-card-stage {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+  .landscape-card-inner {
+    min-height: 190px !important;
+  }
+  .landscape-card-col {
+    padding: 0.9rem 1.25rem !important;
+  }
+  .landscape-card-text {
+    font-size: 1.05rem !important;
+    line-height: 1.4 !important;
+  }
+  .landscape-dock {
+    margin-top: 0.45rem !important;
+  }
+  .landscape-dock button {
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+  }
+}

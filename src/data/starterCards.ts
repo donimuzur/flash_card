@@ -1,0 +1,876 @@
+import type { FlashCard } from '../types/flashcard'
+
+const BASE_TIME = 1735689600000
+
+function card(
+  id: string,
+  categoryId: string,
+  subtopic: string,
+  code: string,
+  level: 1 | 2 | 3,
+  statement: string,
+  question: string,
+  answer: string,
+  idx: number
+): FlashCard {
+  return {
+    id,
+    categoryId,
+    subtopic,
+    code,
+    level,
+    statement,
+    question,
+    answer,
+    source: 'starter',
+    createdAt: BASE_TIME + idx * 1000,
+  }
+}
+
+export const STARTER_CARDS: FlashCard[] = [
+  // ======================== MATEMATIKA (18 cards) ========================
+  card(
+    'mt-01',
+    'matematika',
+    'Pengurangan',
+    'MT01',
+    1,
+    'Di piring ada 5 potong kue, lalu dimakan Ayah 2 potong.',
+    'Berapa sisa kue yang ada di piring?',
+    '3 potong kue.',
+    1
+  ),
+  card(
+    'mt-02',
+    'matematika',
+    'Lebih Banyak',
+    'MT02',
+    1,
+    'Di kebun ada 8 bunga merah dan 5 bunga putih.',
+    'Bunga warna apa yang jumlahnya lebih banyak?',
+    'Bunga merah.',
+    2
+  ),
+  card(
+    'mt-03',
+    'matematika',
+    'Penjumlahan',
+    'MT03',
+    1,
+    'Siti punya 3 balon biru, lalu Ibu memberinya 4 balon kuning.',
+    'Berapa jumlah semua balon Siti sekarang?',
+    '7 balon.',
+    3
+  ),
+  card(
+    'mt-04',
+    'matematika',
+    'Pengurangan',
+    'MT04',
+    1,
+    'Ada 6 burung hinggap di dahan pohon, lalu 2 burung terbang pergi.',
+    'Berapa burung yang masih tinggal di dahan?',
+    '4 burung.',
+    4
+  ),
+  card(
+    'mt-05',
+    'matematika',
+    'Lebih Sedikit',
+    'MT05',
+    1,
+    'Di keranjang ada 4 buah apel dan 7 buah jeruk.',
+    'Buah apa yang jumlahnya lebih sedikit?',
+    'Buah apel.',
+    5
+  ),
+  card(
+    'mt-06',
+    'matematika',
+    'Penjumlahan',
+    'MT06',
+    1,
+    'Raka punya 4 mobil mainan di kotak dan 2 mobil di atas karpet.',
+    'Berapa jumlah seluruh mobil mainan Raka?',
+    '6 mobil mainan.',
+    6
+  ),
+  card(
+    'mt-07',
+    'matematika',
+    'Pasangan Benda',
+    'MT07',
+    1,
+    'Di rak sepatu ada 2 pasang sepatu olahraga milik Kakak.',
+    'Berapa jumlah seluruh buah sepatu itu?',
+    '4 buah sepatu.',
+    7
+  ),
+  card(
+    'mt-08',
+    'matematika',
+    'Urutan Angka',
+    'MT08',
+    1,
+    'Dito menghitung anak tangga dari bawah: 5, 6, 7, 8.',
+    'Angka berapa yang disebut Dito tepat setelah angka 8?',
+    'Angka 9.',
+    8
+  ),
+  card(
+    'mt-09',
+    'matematika',
+    'Cerita Hitung',
+    'MT09',
+    2,
+    'Ibu membeli 10 telur. Sebanyak 3 telur digoreng pagi ini dan 2 telur direbus.',
+    'Berapa sisa telur Ibu yang belum dimasak?',
+    '5 telur.',
+    9
+  ),
+  card(
+    'mt-10',
+    'matematika',
+    'Berbagi Sama Rata',
+    'MT10',
+    2,
+    'Ada 8 permen stroberi yang ingin dibagikan sama rata kepada 2 anak.',
+    'Berapa permen yang diterima masing-masing anak?',
+    '4 permen.',
+    10
+  ),
+  card(
+    'mt-11',
+    'matematika',
+    'Selisih Jumlah',
+    'MT11',
+    2,
+    'Nina punya 12 stiker bintang, sedangkan adiknya punya 7 stiker bintang.',
+    'Berapa lebih banyak stiker Nina dibanding adiknya?',
+    '5 stiker lebih banyak.',
+    11
+  ),
+  card(
+    'mt-12',
+    'matematika',
+    'Pola Bilangan',
+    'MT12',
+    2,
+    'Di papan tulis ada barisan angka lompat dua: 2, 4, 6, 8.',
+    'Angka berapa yang muncul berikutnya?',
+    'Angka 10.',
+    12
+  ),
+  card(
+    'mt-13',
+    'matematika',
+    'Waktu & Jam',
+    'MT13',
+    2,
+    'Budi mulai belajar menggambar pukul 3 sore dan selesai 2 jam kemudian.',
+    'Pukul berapa Budi selesai menggambar?',
+    'Pukul 5 sore.',
+    13
+  ),
+  card(
+    'mt-14',
+    'matematika',
+    'Hitung Kelompok',
+    'MT14',
+    2,
+    'Di ruang tamu ada 3 meja, dan di setiap meja ada 4 gelas air.',
+    'Berapa jumlah seluruh gelas air di ruang tamu?',
+    '12 gelas air.',
+    14
+  ),
+  card(
+    'mt-15',
+    'matematika',
+    'Dua Langkah',
+    'MT15',
+    3,
+    'Di dalam bus ada 15 penumpang. Di halte pertama turun 6 orang, lalu naik 4 orang.',
+    'Berapa jumlah penumpang di dalam bus sekarang?',
+    '13 penumpang.',
+    15
+  ),
+  card(
+    'mt-16',
+    'matematika',
+    'Uang & Kembalian',
+    'MT16',
+    3,
+    'Lani membawa uang 10 ribu rupiah untuk membeli buku seharga 7 ribu rupiah.',
+    'Berapa uang kembalian yang diterima Lani?',
+    '3 ribu rupiah.',
+    16
+  ),
+  card(
+    'mt-17',
+    'matematika',
+    'Perkalian Cerita',
+    'MT17',
+    3,
+    'Setiap hari Edo membaca 5 halaman buku cerita selama 4 hari berturut-turut.',
+    'Berapa total halaman buku yang sudah dibaca Edo?',
+    '20 halaman.',
+    17
+  ),
+  card(
+    'mt-18',
+    'matematika',
+    'Hari & Kalender',
+    'MT18',
+    3,
+    'Hari ini hari Rabu. Tiga hari lagi keluarga Dira akan pergi ke kebun binatang.',
+    'Hari apa keluarga Dira pergi ke kebun binatang?',
+    'Hari Sabtu.',
+    18
+  ),
+
+  // ======================== NALAR (17 cards) ========================
+  card(
+    'nl-01',
+    'nalar',
+    'Kelompok Benda',
+    'N01',
+    1,
+    'Di meja ada pensil, penghapus, penggaris, dan sepotong roti.',
+    'Benda mana yang bukan alat tulis?',
+    'Roti.',
+    19
+  ),
+  card(
+    'nl-02',
+    'nalar',
+    'Pilihan Tepat',
+    'N02',
+    1,
+    'Hujan membuat Rudi harus bermain di kamar yang sempit.',
+    'Lebih cocok menyusun puzzle atau bermain sepak bola?',
+    'Menyusun puzzle.',
+    20
+  ),
+  card(
+    'nl-03',
+    'nalar',
+    'Kelompok Benda',
+    'N03',
+    1,
+    'Di kebun binatang terlihat kucing, gajah, jerapah, dan sepeda.',
+    'Mana yang bukan hewan?',
+    'Sepeda.',
+    21
+  ),
+  card(
+    'nl-04',
+    'nalar',
+    'Sebab Akibat',
+    'N04',
+    1,
+    'Awan di langit berubah gelap dan angin bertiup kencang sebelum berangkat sekolah.',
+    'Benda apa yang sebaiknya dibawa agar tidak basah?',
+    'Payung atau jas hujan.',
+    22
+  ),
+  card(
+    'nl-05',
+    'nalar',
+    'Fungsi Benda',
+    'N05',
+    1,
+    'Mila ingin makan sup hangat yang masih berkuah di mangkuk.',
+    'Lebih tepat menggunakan sendok atau garpu?',
+    'Sendok.',
+    23
+  ),
+  card(
+    'nl-06',
+    'nalar',
+    'Perbandingan Ukuran',
+    'N06',
+    1,
+    'Di garasi ada mobil ayah dan sepeda kecil milik adik.',
+    'Kendaraan mana yang berukuran lebih besar?',
+    'Mobil ayah.',
+    24
+  ),
+  card(
+    'nl-07',
+    'nalar',
+    'Kelompok Benda',
+    'N07',
+    1,
+    'Ibu meletakkan mangga, pisang, semangka, dan bantal di ruang makan.',
+    'Benda mana yang tidak termasuk buah-buahan?',
+    'Bantal.',
+    25
+  ),
+  card(
+    'nl-08',
+    'nalar',
+    'Waktu Kegiatan',
+    'N08',
+    1,
+    'Matahari mulai terbenam, langit menjadi gelap, dan lampu rumah mulai dinyalakan.',
+    'Sudah masuk waktu pagi, siang, atau malam?',
+    'Malam hari.',
+    26
+  ),
+  card(
+    'nl-09',
+    'nalar',
+    'Urutan Kegiatan',
+    'N09',
+    2,
+    'Bimo baru pulang bermain tanah di halaman dan segera ingin makan roti.',
+    'Apa yang harus dilakukan Bimo lebih dulu sebelum memegang roti?',
+    'Mencuci tangan dengan sabun.',
+    27
+  ),
+  card(
+    'nl-10',
+    'nalar',
+    'Sebab Akibat',
+    'N10',
+    2,
+    'Es krim milik Tari dibiarkan terlalu lama di atas meja di bawah terik matahari.',
+    'Apa yang akan terjadi pada es krim itu?',
+    'Es krim akan mencair.',
+    28
+  ),
+  card(
+    'nl-11',
+    'nalar',
+    'Pilihan Tepat',
+    'N11',
+    2,
+    'Ayah akan memotong kertas warna menjadi bentuk bintang untuk tugas sekolah.',
+    'Alat apa yang paling tepat dipakai: gunting, lem, atau spidol?',
+    'Gunting.',
+    29
+  ),
+  card(
+    'nl-12',
+    'nalar',
+    'Lokasi Benda',
+    'N12',
+    2,
+    'Ibu baru selesai mencuci piring dan gelas sampai bersih.',
+    'Di ruangan mana sebaiknya piring dan gelas itu disimpan?',
+    'Di dapur atau rak piring.',
+    30
+  ),
+  card(
+    'nl-13',
+    'nalar',
+    'Logika Perbandingan',
+    'N13',
+    2,
+    'Kiki lebih tinggi daripada Lulu, dan Lulu lebih tinggi daripada Momo.',
+    'Siapa yang paling pendek di antara mereka bertiga?',
+    'Momo.',
+    31
+  ),
+  card(
+    'nl-14',
+    'nalar',
+    'Teka-teki Logika',
+    'N14',
+    3,
+    'Semua buah di keranjang merah rasanya manis. Apel ini diambil dari keranjang merah.',
+    'Bagaimana rasa apel yang diambil itu?',
+    'Rasanya manis.',
+    32
+  ),
+  card(
+    'nl-15',
+    'nalar',
+    'Urutan Logis',
+    'N15',
+    3,
+    'Rama memakai sepatu sebelum memakai kaus kaki saat terburu-buru berangkat sekolah.',
+    'Mengapa urutan yang dilakukan Rama kurang tepat?',
+    'Karena kaus kaki harus dipakai sebelum sepatu.',
+    33
+  ),
+  card(
+    'nl-16',
+    'nalar',
+    'Pemecahan Masalah',
+    'N16',
+    3,
+    'Lampu di kamar tidur tiba-tiba padam saat malam hari, tetapi lampu ruang tamu tetap menyala.',
+    'Kemungkinan apa yang terjadi pada lampu kamar tidur?',
+    'Bohlam lampu kamar putus atau sakelarnya mati.',
+    34
+  ),
+  card(
+    'nl-17',
+    'nalar',
+    'Logika Posisi',
+    'N17',
+    3,
+    'Dalam antrean, Ani berdiri tepat di depan Bagas, dan Bagas berdiri di depan Citra.',
+    'Siapa yang berdiri di posisi paling belakang?',
+    'Citra.',
+    35
+  ),
+
+  // ======================== KOMUNIKASI (15 cards) ========================
+  card(
+    'km-01',
+    'komunikasi',
+    'Menyimak Detail',
+    'K01',
+    1,
+    'Pagi ini Naya pergi ke taman bersama Kakek sambil membawa bola merah.',
+    'Siapa yang menemani Naya pergi ke taman?',
+    'Kakek.',
+    36
+  ),
+  card(
+    'km-02',
+    'komunikasi',
+    'Lawan Kata',
+    'K02',
+    1,
+    'Air teh yang baru dituang Ibu terasa panas, sedangkan air es terasa berbeda.',
+    'Apa lawan kata dari panas?',
+    'Dingin.',
+    37
+  ),
+  card(
+    'km-03',
+    'komunikasi',
+    'Menyimak Warna',
+    'K03',
+    1,
+    'Budi memakai topi biru, kaus kuning, dan sepatu putih saat jalan pagi.',
+    'Apa warna topi yang dipakai Budi?',
+    'Biru.',
+    38
+  ),
+  card(
+    'km-04',
+    'komunikasi',
+    'Lawan Kata',
+    'K04',
+    1,
+    'Pohon kelapa tumbuh sangat tinggi, sedangkan tanaman rumput tidak tinggi.',
+    'Apa lawan kata dari tinggi?',
+    'Pendek atau rendah.',
+    39
+  ),
+  card(
+    'km-05',
+    'komunikasi',
+    'Tempat Kejadian',
+    'K05',
+    1,
+    'Ibu membeli sayur bayam, wortel, dan ikan segar dari pedagang di pasar pagi.',
+    'Di mana Ibu membeli sayur dan ikan?',
+    'Di pasar pagi.',
+    40
+  ),
+  card(
+    'km-06',
+    'komunikasi',
+    'Kosakata Profesi',
+    'K06',
+    1,
+    'Paman Rio bekerja mengemudikan pesawat terbang tinggi di langit.',
+    'Disebut apakah pekerjaan Paman Rio?',
+    'Pilot.',
+    41
+  ),
+  card(
+    'km-07',
+    'komunikasi',
+    'Menyimak Cerita',
+    'K07',
+    2,
+    'Kucing belang milik Rina suka tidur di atas sofa setelah minum susu hangat.',
+    'Kapan kucing Rina suka tidur di atas sofa?',
+    'Setelah minum susu hangat.',
+    42
+  ),
+  card(
+    'km-08',
+    'komunikasi',
+    'Dua Detail',
+    'K08',
+    2,
+    'Di hari Minggu, Dafa menanam bibit tomat di pot kecil bersama Ayah di teras.',
+    'Apa yang ditanam Dafa dan di mana tempatnya?',
+    'Bibit tomat di pot kecil di teras.',
+    43
+  ),
+  card(
+    'km-09',
+    'komunikasi',
+    'Persamaan Kata',
+    'K09',
+    2,
+    'Fina merasa sangat gembira saat mendapat hadiah buku gambar dari nenek.',
+    'Kata apa yang artinya sama dengan gembira?',
+    'Senang atau bahagia.',
+    44
+  ),
+  card(
+    'km-10',
+    'komunikasi',
+    'Memahami Instruksi',
+    'K10',
+    2,
+    'Bu Guru berpesan: "Letakkan buku di dalam tas, lalu duduk rapi di kursi."',
+    'Apa hal pertama yang harus dilakukan murid?',
+    'Meletakkan buku di dalam tas.',
+    45
+  ),
+  card(
+    'km-11',
+    'komunikasi',
+    'Lawan Kata',
+    'K11',
+    2,
+    'Kamar yang sebelumnya berantakan kini sudah dirapikan oleh Kakak.',
+    'Apa lawan kata dari berantakan?',
+    'Rapi.',
+    46
+  ),
+  card(
+    'km-12',
+    'komunikasi',
+    'Menyimak Cerita',
+    'K12',
+    3,
+    'Walau hujan turun deras, Pak Pos tetap mengantar surat memakai jas hujan kuning ke rumah Pak RT.',
+    'Mengapa Pak Pos memakai jas hujan kuning?',
+    'Karena hujan turun deras saat ia mengantar surat.',
+    47
+  ),
+  card(
+    'km-13',
+    'komunikasi',
+    'Makna Ungkapan',
+    'K13',
+    3,
+    'Salsa dijuluki kutu buku oleh teman-temannya karena setiap istirahat ia selalu ke perpustakaan.',
+    'Apa arti sebutan "kutu buku" untuk Salsa?',
+    'Orang yang sangat gemar membaca buku.',
+    48
+  ),
+  card(
+    'km-14',
+    'komunikasi',
+    'Ide Pokok',
+    'K14',
+    3,
+    'Setiap sore Riko menyiram tanaman, mencabut rumput liar, dan memberi pupuk agar bunganya tumbuh subur.',
+    'Kegiatan apa yang sedang dilakukan Riko?',
+    'Merawat tanaman di kebun.',
+    49
+  ),
+  card(
+    'km-15',
+    'komunikasi',
+    'Menyimak Urutan',
+    'K15',
+    3,
+    'Sebelum tidur, Zaki menyikat gigi, mencuci kaki, lalu mendengarkan dongeng dari Ibu.',
+    'Apa kegiatan yang dilakukan Zaki tepat setelah menyikat gigi?',
+    'Mencuci kaki.',
+    50
+  ),
+
+  // ======================== SAINS & ALAM (14 cards) ========================
+  card(
+    'sn-01',
+    'sains',
+    'Hewan & Habitat',
+    'SN01',
+    1,
+    'Ikan bernapas menggunakan insang dan pandai berenang dengan siripnya.',
+    'Di mana tempat hidup ikan: di air atau di darat?',
+    'Di air.',
+    51
+  ),
+  card(
+    'sn-02',
+    'sains',
+    'Anggota Tubuh',
+    'SN02',
+    1,
+    'Saat Ibu memasak kue cokelat di dapur, aroma harumnya langsung tercium.',
+    'Bagian tubuh mana yang dipakai untuk mencium bau?',
+    'Hidung.',
+    52
+  ),
+  card(
+    'sn-03',
+    'sains',
+    'Suara Hewan',
+    'SN03',
+    1,
+    'Di peternakan ada hewan besar penghasil susu yang suka makan rumput hijau.',
+    'Hewan apakah itu?',
+    'Sapi.',
+    53
+  ),
+  card(
+    'sn-04',
+    'sains',
+    'Benda Langit',
+    'SN04',
+    1,
+    'Pada siang hari langit terlihat terang dan hangat karena ada benda langit yang bersinar.',
+    'Benda langit apakah yang menyinari bumi di siang hari?',
+    'Matahari.',
+    54
+  ),
+  card(
+    'sn-05',
+    'sains',
+    'Tumbuhan',
+    'SN05',
+    1,
+    'Tanaman di pot mulai layu karena beberapa hari lupa diberi air.',
+    'Apa yang dibutuhkan tanaman agar kembali segar?',
+    'Air dan sinar matahari.',
+    55
+  ),
+  card(
+    'sn-06',
+    'sains',
+    'Indra Manusia',
+    'SN06',
+    1,
+    'Rasa gula itu manis, sedangkan rasa garam itu asin.',
+    'Indra atau bagian tubuh apa yang bisa merasakan manis dan asin?',
+    'Lidah.',
+    56
+  ),
+  card(
+    'sn-07',
+    'sains',
+    'Daur Hidup',
+    'SN07',
+    2,
+    'Ulat kecil makan daun setiap hari, lalu berubah menjadi kepompong.',
+    'Setelah keluar dari kepompong, ulat berubah menjadi hewan apa?',
+    'Kupu-kupu.',
+    57
+  ),
+  card(
+    'sn-08',
+    'sains',
+    'Wujud Benda',
+    'SN08',
+    2,
+    'Ibu memasukkan air putih ke dalam cetakan lalu menyimpannya di freezer kulkas.',
+    'Air tersebut akan berubah menjadi apa?',
+    'Es batu (benda padat).',
+    58
+  ),
+  card(
+    'sn-09',
+    'sains',
+    'Makanan Hewan',
+    'SN09',
+    2,
+    'Kelinci suka makan wortel dan sayur, sedangkan singa suka makan daging.',
+    'Hewan mana yang termasuk pemakan tumbuhan?',
+    'Kelinci.',
+    59
+  ),
+  card(
+    'sn-10',
+    'sains',
+    'Bagian Tumbuhan',
+    'SN10',
+    2,
+    'Bagian tumbuhan ini berada di dalam tanah dan bertugas menyerap air.',
+    'Disebut apakah bagian tumbuhan tersebut?',
+    'Akar.',
+    60
+  ),
+  card(
+    'sn-11',
+    'sains',
+    'Pelangi',
+    'SN11',
+    2,
+    'Setelah hujan reda dan matahari muncul, kadang terlihat lengkungan warna-warni di langit.',
+    'Fenomena alam apakah itu?',
+    'Pelangi.',
+    61
+  ),
+  card(
+    'sn-12',
+    'sains',
+    'Sumber Energi',
+    'SN12',
+    3,
+    'Kipas angin di ruang tamu bisa berputar kencang saat kabelnya dicolokkan ke stopkontak.',
+    'Energi apa yang menggerakkan kipas angin tersebut?',
+    'Energi listrik.',
+    62
+  ),
+  card(
+    'sn-13',
+    'sains',
+    'Sifat Benda',
+    'SN13',
+    3,
+    'Saat sebuah batu dan sepotong gabus dimasukkan ke dalam ember berisi air, gabus tetap di atas.',
+    'Mana benda yang tenggelam di dasar ember?',
+    'Batu.',
+    63
+  ),
+  card(
+    'sn-14',
+    'sains',
+    'Tata Surya',
+    'SN14',
+    3,
+    'Bumi tempat kita tinggal adalah sebuah planet yang berputar mengelilingi matahari.',
+    'Apakah bulan juga planet, atau satelit alami bumi?',
+    'Satelit alami bumi.',
+    64
+  ),
+
+  // ======================== SOSIAL & ADAB (12 cards) ========================
+  card(
+    'sa-01',
+    'sosial',
+    'Sopan Santun',
+    'SA01',
+    1,
+    'Paman baru saja memberikan hadiah buku mewarnai kepada Arka.',
+    'Kata baik apa yang sebaiknya diucapkan Arka?',
+    'Terima kasih.',
+    65
+  ),
+  card(
+    'sa-02',
+    'sosial',
+    'Sopan Santun',
+    'SA02',
+    1,
+    'Tidak sengaja siku Dino menyenggol gelas minum temannya sampai tumpah.',
+    'Apa yang sebaiknya dikatakan Dino kepada temannya?',
+    'Maaf, aku tidak sengaja.',
+    66
+  ),
+  card(
+    'sa-03',
+    'sosial',
+    'Meminta Bantuan',
+    'SA03',
+    1,
+    'Caca tidak bisa mengambil botol minum yang diletakkan di rak tinggi.',
+    'Kata ajaib apa yang dipakai saat meminta bantuan Kakak?',
+    'Tolong.',
+    67
+  ),
+  card(
+    'sa-04',
+    'sosial',
+    'Kebiasaan Baik',
+    'SA04',
+    1,
+    'Bima sudah selesai bermain balok kayu di ruang keluarga.',
+    'Apa yang sebaiknya Bima lakukan terhadap mainannya?',
+    'Merapikan mainan kembali ke tempatnya.',
+    68
+  ),
+  card(
+    'sa-05',
+    'sosial',
+    'Empati',
+    'SA05',
+    1,
+    'Di taman bermain, teman sebaya jatuh dari sepeda dan lututnya sakit.',
+    'Apa sikap baik yang sebaiknya kita lakukan?',
+    'Menolongnya dan memanggil orang dewasa.',
+    69
+  ),
+  card(
+    'sa-06',
+    'sosial',
+    'Antre Tertib',
+    'SA06',
+    2,
+    'Ada beberapa anak sedang mengantre untuk bermain perosotan di taman.',
+    'Sebaiknya kita ikut mengantre di belakang atau langsung menyerobot ke depan?',
+    'Ikut mengantre dengan tertib di belakang.',
+    70
+  ),
+  card(
+    'sa-07',
+    'sosial',
+    'Keselamatan Diri',
+    'SA07',
+    2,
+    'Saat ingin menyeberang jalan raya yang ramai kendaraan, Rani berjalan bersama Ibu.',
+    'Hal penting apa yang harus dilakukan sebelum menyeberang?',
+    'Melihat ke kanan dan kiri serta menggandeng tangan Ibu.',
+    71
+  ),
+  card(
+    'sa-08',
+    'sosial',
+    'Mengenal Emosi',
+    'SA08',
+    2,
+    'Menara balok yang susah payah disusun Farel roboh dan wajahnya terlihat cemberut.',
+    'Perasaan apa yang sedang dialami Farel?',
+    'Kecewa atau sedih.',
+    72
+  ),
+  card(
+    'sa-09',
+    'sosial',
+    'Menjaga Kebersihan',
+    'SA09',
+    2,
+    'Setelah makan pisang di taman, kulit pisangnya masih dipegang oleh Gilang.',
+    'Di mana Gilang harus membuang kulit pisang tersebut?',
+    'Di tempat sampah.',
+    73
+  ),
+  card(
+    'sa-10',
+    'sosial',
+    'Berbagi & Adil',
+    'SA10',
+    2,
+    'Dua sahabat sama-sama ingin meminjam satu buku komik baru di kelas.',
+    'Bagaimana cara adil agar keduanya bisa membaca tanpa bertengkar?',
+    'Membaca bersama atau bergantian secara bergiliran.',
+    74
+  ),
+  card(
+    'sa-11',
+    'sosial',
+    'Kejujuran',
+    'SA11',
+    3,
+    'Saat bermain bola di teras, kaca pot bunga Ibu pecah terkena tendangan Reno dan tidak ada yang melihat.',
+    'Apa sikap jujur yang sebaiknya Reno lakukan?',
+    'Mengaku kepada Ibu, meminta maaf, dan ikut membereskan.',
+    75
+  ),
+  card(
+    'sa-12',
+    'sosial',
+    'Keamanan Digital',
+    'SA12',
+    3,
+    'Saat sedang membuka tablet, muncul pesan dari orang asing yang menanyakan alamat rumah.',
+    'Apa tindakan paling aman yang harus dilakukan?',
+    'Tidak membalas dan segera memberi tahu orang tua.',
+    76
+  ),
+]
